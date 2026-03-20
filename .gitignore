@@ -1,0 +1,12 @@
+db.sqlite3
+__pycache__/
+*.pyc
+.DS_Store
+.env
+virenv/
+venv/
+node_modules/
+.gemini/
+*.log
+media/
+static/collected/

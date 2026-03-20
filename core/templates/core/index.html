@@ -1,0 +1,790 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodsaver Connect - Real-time Food Rescue</title>
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <!-- Leaflet MarkerCluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+</head>
+
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page">
+        <!-- Main Landing Content -->
+        <div id="landing-content">
+            <!-- Navbar -->
+            <nav class="landing-nav">
+                <div class="logo">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span>Foodsaver Connect</span>
+                </div>
+                <center>
+                    <div class="nav-actions">
+                        <button class="btn btn-outline" id="btn-nav-login">Log In</button>
+                        <button class="btn btn-primary" id="btn-nav-signup">Sign Up</button>
+                    </div>
+                </center>
+            </nav>
+
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-text">
+                    <h1>Real-time <span class="text-gradient">Food Rescue</span><br> for a better world</h1>
+                    <p>Bridge the gap between surplus food and those in need. Enroll to view the live dashboard, track deliveries, and start making a real impact today.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" id="btn-hero-donate">Donate Food</button>
+                        <button class="btn btn-secondary btn-large" id="btn-hero-volunteer">Become a Scout</button>
+                    </div>
+                    <p class="quote">"Donate for the best satisfaction ever"</p>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="landing-stats">
+                <div class="stat-box">
+                    <h3>2,540 kg</h3>
+                    <p>Food Saved</p>
+                </div>
+                <div class="stat-box">
+                    <h3>1,820</h3>
+                    <p>People Nourished</p>
+                </div>
+                <div class="stat-box">
+                    <h3>340</h3>
+                    <p>Active Volunteers</p>
+                </div>
+            </section>
+
+            <!-- How it works -->
+            <section class="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps-grid">
+                    <div class="step-card glass-panel">
+                        <i class="fa-solid fa-cloud-arrow-up step-icon"></i>
+                        <h3>1. Donate Surplus</h3>
+                        <p>Restaurants, hotels, or individuals post extra food quickly using our AI-assisted form.</p>
+                    </div>
+                    <div class="step-card glass-panel">
+                        <i class="fa-solid fa-map-location-dot step-icon"
+                            style="color: var(--primary); background: rgba(16, 185, 129, 0.1);"></i>
+                        <h3>2. Scouts Locate</h3>
+                        <p>Volunteers find the nearest pickup and drop-off points on the live interactive dashboard map.
+                        </p>
+                    </div>
+                    <div class="step-card glass-panel">
+                        <i class="fa-solid fa-motorcycle step-icon"
+                            style="color: var(--accent); background: rgba(59, 130, 246, 0.1);"></i>
+                        <h3>3. Fast Delivery</h3>
+                        <p>Food is collected and delivered in real-time to those who need it most, with live ETA
+                            tracking.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pre-Footer CTA -->
+            <section class="landing-footer-cta" style="text-align: center; padding: 4rem 2rem;">
+                <h2>Ready to Make an Impact?</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin: 1rem 0 2rem;">Join the Foodsaver Connect community today.</p>
+                <button class="btn btn-primary btn-large mx-auto" id="btn-footer-join" style="justify-content: center; width: auto; padding: 15px 40px;">Get Started Now</button>
+            </section>
+            
+            <!-- Professional Footer -->
+            <footer class="professional-footer">
+                <div class="footer-content">
+                    <div class="footer-col brand-col">
+                        <div class="logo">
+                            <i class="fa-solid fa-seedling"></i>
+                            <span>Foodsaver Connect</span>
+                        </div>
+                        <p>Rescue Food. Feed Lives. A dynamic real-time platform bridging the gap between surplus and scarcity across India.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="#">How it Works</a></li>
+                            <li><a href="#">Become a Donor</a></li>
+                            <li><a href="#">Join as Scout</a></li>
+                            <li><a href="#">Impact Dashboard</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Organization</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Our Mission</a></li>
+                            <li><a href="#">Partner NGOs</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                        </ul>
+                        <div class="social-links mt-4">
+                            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Foodsaver Connect. All rights reserved.</p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Auth Modal Layer -->
+        <div class="landing-container" id="auth-container" style="display: none;">
+            <div class="auth-panel" id="auth-form-panel">
+                <div class="logo" style="justify-content: center; margin-bottom: 20px; font-size: 2rem;">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h2 id="auth-title">Sign Up</h2>
+                <br>
+                <div class="role-selector" id="role-selector">
+                    <button class="role-btn active" data-role="scout">Scout / Volunteer</button>
+                    <button class="role-btn" data-role="donor">Food Donor</button>
+                </div>
+                <form id="auth-form" class="elegant-form">
+                    <div class="form-group" id="name-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="e.g. John Doe" id="auth-name">
+                    </div>
+                    <div class="form-group" id="location-group">
+                        <label>Live Address / Location</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" placeholder="Fetching area..." id="auth-location" style="flex: 1;"
+                                required>
+                            <button type="button" class="btn btn-secondary" id="get-location-btn"
+                                style="padding: 0 15px;" title="Use GPS"><i
+                                    class="fa-solid fa-location-crosshairs"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large w-100 mt-4" style="justify-content: center;"
+                        id="auth-submit-btn">Create Account</button>
+                </form>
+                <div class="auth-mode-switch">
+                    <span id="auth-switch-text">Already have an account?</span> <a id="auth-switch-link">Log In</a>
+                </div>
+                <button class="btn btn-outline w-100 mt-4" id="btn-cancel-auth"
+                    style="justify-content: center; margin-top: 20px;">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-dashboard" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-seedling"></i>
+                <span>Foodsaver Connect</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-target="donate">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <span>Donate Food</span>
+                </li>
+                <li data-target="volunteer">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Volunteer/Scout</span>
+                </li>
+                <li data-target="leaderboard">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Karma Leaderboard</span>
+            </ul>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=0D8ABC&color=fff" alt="User Avatar">
+                <div class="user-info">
+                    <h4>John Doe <span class="badge-mini sustainability"><i class="fa-solid fa-medal"></i> Food Hero</span></h4>
+                    <p>Karma: <span class="karma-points">1,250 🌟</span></p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search locations, food, or users...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-icon"><i class="fa-solid fa-bell"></i><span class="badge">3</span></button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> Quick Post</button>
+                </div>
+            </header>
+
+            <div class="content-sections">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section active">
+                    <div class="section-header">
+                        <h2>Live Overview</h2>
+                        <p>Real-time impact in your city right now.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card orange">
+                            <div class="stat-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                            <div class="stat-info">
+                                <h3>2,540 kg</h3>
+                                <p>Food Saved This Month</p>
+                            </div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-icon"><i class="fa-solid fa-face-smile"></i></div>
+                            <div class="stat-info">
+                                <h3>1,820</h3>
+                                <p>People Nourished</p>
+                            </div>
+                        </div>
+                        <div class="stat-card blue">
+                            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3>340</h3>
+                                <p>Active Volunteers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="map-container glass-panel" style="position: relative;">
+                            <div class="panel-header" style="justify-content: space-between; display: flex; flex-wrap: wrap; gap: 10px;">
+                                <h3><i class="fa-solid fa-map"></i> Live Food Area Map</h3>
+                                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                    <select id="map-filter-urgency" class="btn btn-outline" style="border-radius: 20px; padding: 2px 10px; font-size: 0.8rem; border-color: var(--panel-border); color: var(--text-muted); background: var(--bg-color);">
+                                        <option value="all">All Urgencies</option>
+                                        <option value="High">High Urgency</option>
+                                        <option value="Medium">Medium Urgency</option>
+                                        <option value="Low">Low Urgency</option>
+                                    </select>
+                                    <button class="btn btn-outline" id="scan-radius-btn" style="padding: 2px 10px; font-size: 0.8rem; border-color: var(--primary); color: var(--primary);"><i class="fa-solid fa-radar"></i> 3km Radar</button>
+                                    <button class="btn btn-outline btn-heat-toggle" id="toggle-heatmap-btn" style="padding: 2px 10px; font-size: 0.8rem; border-color: #ef4444; color: #ef4444;"><i class="fa-solid fa-fire"></i> Hunger Heatmap</button>
+                                </div>
+                            </div>
+                            <div class="map-placeholder" id="dashboard-map" style="background: #1e293b; z-index: 1;">
+                                <!-- Leaflet Map Injected Here by JS -->
+                            </div>
+                        </div>
+
+                        <div class="activity-feed glass-panel">
+                            <h3><i class="fa-solid fa-bolt"></i> Recent Rescues</h3>
+                            <ul class="activity-list">
+                                <li class="activity-item">
+                                    <div class="activity-icon bg-green"><i class="fa-solid fa-check"></i></div>
+                                    <div class="activity-details">
+                                        <p><strong>Rahul V.</strong> delivered 5kg of rice to <strong>Platform
+                                                2</strong></p>
+                                        <span class="time">10 mins ago</span>
+                                    </div>
+                                </li>
+                                <li class="activity-item">
+                                    <div class="activity-icon bg-orange"><i class="fa-solid fa-plus"></i></div>
+                                    <div class="activity-details">
+                                        <p><strong>Taj Hotel</strong> posted 20 meals for pickup</p>
+                                        <span class="time">25 mins ago</span>
+                                    </div>
+                                </li>
+                                <li class="activity-item">
+                                    <div class="activity-icon bg-blue"><i class="fa-solid fa-map-pin"></i></div>
+                                    <div class="activity-details">
+                                        <p><strong>Aisha M.</strong> marked a new cluster need in
+                                            <strong>Dharavi</strong>
+                                        </p>
+                                        <span class="time">1 hour ago</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Donate Food Section -->
+                <section id="donate" class="section">
+                    <div class="section-header">
+                        <h2>Post Surplus Food</h2>
+                        <p>Share excess food with those who need it.</p>
+                    </div>
+
+                    <div class="form-container glass-panel">
+                        <form class="elegant-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Food Item Description</label>
+                                    <input type="text" id="food-desc"
+                                        placeholder="e.g., Vegetable Biryani, 50 portions">
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantity (approx. in kg or servings)</label>
+                                    <input type="number" id="food-qty" placeholder="e.g., 10">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Time Prepared (12-hour)</label>
+                                    <div style="display: flex; gap: 5px; align-items: center;"
+                                        class="time-slide-container" id="prep-time-container">
+                                        <!-- JS will inject selects -->
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Consume By (Expiry Time)</label>
+                                    <div style="display: flex; gap: 5px; align-items: center;"
+                                        class="time-slide-container" id="consume-time-container">
+                                        <!-- JS will inject selects -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group upload-area" id="upload-area" style="position: relative; overflow: hidden;">
+                                <div id="ai-scanner-overlay" style="display: none; position: absolute; inset: 0; background: rgba(16,185,129,0.1); backdrop-filter: blur(2px); z-index: 10; flex-direction: column; justify-content: center; align-items: center;">
+                                    <div class="scanner-line"></div>
+                                    <h4 style="color: var(--primary);"><i class="fa-solid fa-robot"></i> AI Validating...</h4>
+                                </div>
+                                <div id="ai-result-tag" style="display: none; position: absolute; top: 10px; right: 10px; background: rgba(16,185,129,0.9); color: white; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; z-index: 11;">
+                                    <i class="fa-solid fa-check-circle"></i> Fresh Food Detected (98%)
+                                </div>
+                                
+                                <i class="fa-solid fa-cloud-arrow-up" id="upload-icon-main"></i>
+                                <p id="upload-text-main">Drag & drop photos of the food here, or <label for="food-photo-input"
+                                        id="browse-label"
+                                        style="cursor:pointer; color: var(--primary); font-weight: 600;">Browse</label>
+                                </p>
+                                <p class="sub-text" id="upload-subtext-main">AI feature: Scans for freshness before listing.</p>
+                                <img id="food-preview-img" style="display: none; max-height: 150px; border-radius: 10px; margin-top: 10px; object-fit: cover; width: 100%;" />
+                                <input type="file" id="food-photo-input" accept="image/*" style="display: none;">
+                            </div>
+
+                            <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-bottom: 20px; display: flex;">
+                                <input type="checkbox" id="self-deliver-checkbox" style="width: 20px; height: 20px; cursor:pointer;">
+                                <label for="self-deliver-checkbox" style="font-size: 1rem; color: var(--text-main); cursor:pointer;">I will deliver this food myself</label>
+                            </div>
+
+                            <div id="nearby-locations-container" style="display: none; flex-direction: column; gap: 15px; margin-bottom: 20px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 12px; border: 1px solid var(--panel-border);">
+                                <h4 style="font-size: 1rem; color: var(--text-muted);"><i class="fa-solid fa-satellite-dish"></i> Scanning for Needy Locations within 3km...</h4>
+                                <div id="nearby-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                                    <!-- Dynamic JS injection here -->
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 15px;">
+                                <button type="button" class="btn btn-primary btn-large w-100" id="post-food-btn" style="justify-content: center;">Post Food for Rescue <i class="fa-solid fa-arrow-right"></i></button>
+                                <button type="button" class="btn btn-secondary btn-large w-100" id="self-deliver-btn" style="display: none; justify-content: center;" disabled><i class="fa-solid fa-map-location-dot"></i> Select Location First</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Volunteer/Scout Section -->
+                <section id="volunteer" class="section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-satellite-dish" style="color: var(--secondary);"></i> Field Intelligence Hub</h2>
+                        <p>Real-time scout operations — report, track, and deliver.</p>
+                    </div>
+
+                    <!-- Scout Stats Bar -->
+                    <div class="stats-grid" id="scout-stats-grid">
+                        <div class="stat-card" style="background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(239,68,68,0.1)); border-color: rgba(249,115,22,0.3);">
+                            <div class="stat-icon" style="background: var(--secondary);"><i class="fa-solid fa-map-pin"></i></div>
+                            <div class="stat-info">
+                                <h3 id="scout-stat-marked">47</h3>
+                                <p>Locations Marked</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(59,130,246,0.1)); border-color: rgba(16,185,129,0.3);">
+                            <div class="stat-icon" style="background: var(--primary);"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                            <div class="stat-info">
+                                <h3 id="scout-stat-delivered">32</h3>
+                                <p>Deliveries Done</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(147,51,234,0.1)); border-color: rgba(59,130,246,0.3);">
+                            <div class="stat-icon" style="background: var(--accent);"><i class="fa-solid fa-star"></i></div>
+                            <div class="stat-info">
+                                <h3 id="scout-stat-karma">1,250</h3>
+                                <p>Karma Points</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, rgba(147,51,234,0.15), rgba(236,72,153,0.1)); border-color: rgba(147,51,234,0.3);">
+                            <div class="stat-icon" style="background: #9333ea;"><i class="fa-solid fa-award"></i></div>
+                            <div class="stat-info">
+                                <h3 id="scout-stat-rank">Food Hero</h3>
+                                <p>Current Rank</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Badges Row -->
+                    <div id="scout-badges" class="glass-panel mt-4" style="padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                        <span style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;"><i class="fa-solid fa-certificate"></i> Badges:</span>
+                        <span class="badge-mini sustainability">🌟 First Report</span>
+                        <span class="badge-mini sustainability">🚀 Speed Deliver</span>
+                        <span class="badge-mini sustainability">🏆 Veteran Scout</span>
+                    </div>
+
+                    <!-- Action Cards -->
+                    <div class="action-cards mt-4" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="action-card neon-border">
+                            <h3><i class="fa-solid fa-location-crosshairs"></i> Mark Needy Location</h3>
+                            <p>Found people in need? Pin their GPS location with detailed intel.</p>
+                            <button class="btn btn-secondary" id="drop-pin-btn"><i class="fa-solid fa-crosshairs"></i> Report GPS Point</button>
+                        </div>
+                        <div class="action-card neon-border delay-1">
+                            <h3><i class="fa-solid fa-hand-holding-heart"></i> Accept Delivery</h3>
+                            <p>Surplus food is waiting. Claim a task and start delivering now.</p>
+                            <button class="btn btn-primary" id="find-pickups-btn"><i class="fa-solid fa-truck-fast"></i> Find Pickups</button>
+                        </div>
+                        <div class="action-card neon-border delay-2">
+                            <h3><i class="fa-solid fa-bookmark"></i> Bookmarked Spots</h3>
+                            <p>Quick access to your saved frequently-visited locations.</p>
+                            <button class="btn btn-outline" id="open-bookmarks-btn" style="border-color: var(--accent); color: var(--accent);"><i class="fa-solid fa-star"></i> My Bookmarks</button>
+                        </div>
+                    </div>
+
+                    <!-- Scout Live Map -->
+                    <div class="glass-panel mt-4" style="position: relative;">
+                        <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <h3><i class="fa-solid fa-earth-asia"></i> Scout Operations Map</h3>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <span class="scout-legend"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span> High</span>
+                                <span class="scout-legend"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#eab308;"></span> Medium</span>
+                                <span class="scout-legend"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;"></span> Low</span>
+                            </div>
+                        </div>
+                        <div id="scout-map" style="height: 350px; border-radius: 12px; background: #1e293b; z-index: 1;"></div>
+                    </div>
+
+                    <!-- Active Requests -->
+                    <div class="mt-4">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h3><i class="fa-solid fa-list-check"></i> Active Needy Requests</h3>
+                            <button class="btn btn-outline" id="refresh-requests-btn" style="padding: 5px 12px; font-size: 0.8rem; border-color: var(--primary); color: var(--primary);"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+                        </div>
+                        <div id="active-requests-list" class="scout-requests-grid">
+                            <!-- Dynamically loaded from API -->
+                            <div class="scout-request-card glass-panel">
+                                <div class="scout-req-header">
+                                    <div class="scout-req-status pending">Pending</div>
+                                    <span class="scout-req-time"><i class="fa-regular fa-clock"></i> 180 mins left</span>
+                                </div>
+                                <h4>Slum near Train Station</h4>
+                                <div class="scout-req-meta">
+                                    <span><i class="fa-solid fa-users"></i> 25 people</span>
+                                    <span><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> High</span>
+                                    <span><i class="fa-solid fa-children" style="color:#eab308;"></i> Children</span>
+                                    <span><i class="fa-solid fa-leaf" style="color:#22c55e;"></i> Veg</span>
+                                </div>
+                                <p class="scout-req-notes">Women and children present, needs immediate attention</p>
+                                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                    <button class="btn btn-primary" style="flex:1; padding: 8px; font-size: 0.8rem; justify-content: center;"><i class="fa-solid fa-motorcycle"></i> Deliver Here</button>
+                                    <button class="btn btn-outline" style="padding: 8px; font-size: 0.8rem; border-color: var(--primary); color: var(--primary);"><i class="fa-solid fa-clock-rotate-left"></i> Extend</button>
+                                    <button class="btn btn-outline" style="padding: 8px; font-size: 0.8rem; border-color: var(--accent); color: var(--accent);"><i class="fa-solid fa-bookmark"></i></button>
+                                </div>
+                            </div>
+                            <div class="scout-request-card glass-panel">
+                                <div class="scout-req-header">
+                                    <div class="scout-req-status accepted">Accepted</div>
+                                    <span class="scout-req-time"><i class="fa-regular fa-clock"></i> 95 mins left</span>
+                                </div>
+                                <h4>Community Park Bridge</h4>
+                                <div class="scout-req-meta">
+                                    <span><i class="fa-solid fa-users"></i> 15 people</span>
+                                    <span><i class="fa-solid fa-triangle-exclamation" style="color:#eab308;"></i> Medium</span>
+                                    <span><i class="fa-solid fa-people-group" style="color:#3b82f6;"></i> Mixed</span>
+                                    <span><i class="fa-solid fa-utensils" style="color:#f97316;"></i> Any</span>
+                                </div>
+                                <p class="scout-req-notes">Elderly and families under the bridge, need dinner meals</p>
+                                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                    <button class="btn btn-primary" style="flex:1; padding: 8px; font-size: 0.8rem; justify-content: center;"><i class="fa-solid fa-motorcycle"></i> Deliver Here</button>
+                                    <button class="btn btn-outline" style="padding: 8px; font-size: 0.8rem; border-color: var(--primary); color: var(--primary);"><i class="fa-solid fa-clock-rotate-left"></i> Extend</button>
+                                    <button class="btn btn-outline" style="padding: 8px; font-size: 0.8rem; border-color: var(--accent); color: var(--accent);"><i class="fa-solid fa-bookmark"></i></button>
+                                </div>
+                            </div>
+                            <div class="scout-request-card glass-panel">
+                                <div class="scout-req-header">
+                                    <div class="scout-req-status in-transit">In Transit</div>
+                                    <span class="scout-req-time"><i class="fa-regular fa-clock"></i> 40 mins left</span>
+                                </div>
+                                <h4>Railway Platform 4</h4>
+                                <div class="scout-req-meta">
+                                    <span><i class="fa-solid fa-users"></i> 40 people</span>
+                                    <span><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> High</span>
+                                    <span><i class="fa-solid fa-people-group" style="color:#3b82f6;"></i> General</span>
+                                    <span><i class="fa-solid fa-drumstick-bite" style="color:#f97316;"></i> Non-veg</span>
+                                </div>
+                                <p class="scout-req-notes">Large group of migrant workers — any food type accepted</p>
+                                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                    <button class="btn btn-primary" style="flex:1; padding: 8px; font-size: 0.8rem; justify-content: center; background: var(--primary);"><i class="fa-solid fa-camera"></i> Upload Proof</button>
+                                    <button class="btn btn-outline" style="padding: 8px; font-size: 0.8rem; border-color: var(--primary); color: var(--primary);"><i class="fa-solid fa-clock-rotate-left"></i> Extend</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Leaderboard Section -->
+                <section id="leaderboard" class="section">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
+                        <div>
+                            <h2>Karma Leaderboard</h2>
+                            <p>Top heroes rescuing food and feeding communities this week.</p>
+                        </div>
+                        <div class="leaderboard-tabs" style="display: flex; background: rgba(255,255,255,0.05); padding: 5px; border-radius: 30px; border: 1px solid var(--panel-border);">
+                            <button class="btn btn-outline active tab-btn" data-target="board-scout" style="border: none; border-radius: 25px;">Scouts</button>
+                            <button class="btn btn-outline tab-btn" data-target="board-donor" style="border: none; border-radius: 25px;">Donors</button>
+                        </div>
+                    </div>
+
+                    <!-- Scout Board -->
+                    <div id="board-scout" class="leaderboard-board active">
+                        <div class="podium">
+                            <div class="podium-place second">
+                                <div class="avatar"><img src="https://ui-avatars.com/api/?name=Aisha+M&background=f97316&color=fff" alt="Avatar"></div>
+                                <h4>Aisha M. <span class="badge-mini sustainability"><i class="fa-solid fa-leaf"></i></span></h4>
+                                <p>3,200 pts</p>
+                                <div class="block">2</div>
+                            </div>
+                            <div class="podium-place first">
+                                <i class="fa-solid fa-crown crown"></i>
+                                <div class="avatar"><img src="https://ui-avatars.com/api/?name=Rahul+V&background=10b981&color=fff" alt="Avatar"></div>
+                                <h4>Rahul V. <span class="badge-mini sustainability"><i class="fa-solid fa-bolt"></i> Elite Scout</span></h4>
+                                <p>4,550 pts</p>
+                                <div class="block">1</div>
+                            </div>
+                            <div class="podium-place third">
+                                <div class="avatar"><img src="https://ui-avatars.com/api/?name=Vikram+S&background=3b82f6&color=fff" alt="Avatar"></div>
+                                <h4>Vikram S.</h4>
+                                <p>2,890 pts</p>
+                                <div class="block">3</div>
+                            </div>
+                        </div>
+
+                        <div class="leaderboard-list glass-panel mt-4">
+                            <div class="list-item">
+                                <div class="rank">4</div>
+                                <div class="details">
+                                    <h4>Priya K.</h4>
+                                </div>
+                                <div class="points">2,100 pts</div>
+                            </div>
+                            <div class="list-item">
+                                <div class="rank">5</div>
+                                <div class="details">
+                                    <h4>Amit R.</h4>
+                                </div>
+                                <div class="points">1,950 pts</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Donor Board (Hidden by default) -->
+                    <div id="board-donor" class="leaderboard-board" style="display: none;">
+                        <div class="podium">
+                            <div class="podium-place second">
+                                <div class="avatar"><img src="https://ui-avatars.com/api/?name=Grand+Inn&background=f97316&color=fff" alt="Avatar"></div>
+                                <h4>Grand Inn</h4>
+                                <p>15,200 pts</p>
+                                <div class="block">2</div>
+                            </div>
+                            <div class="podium-place first">
+                                <i class="fa-solid fa-crown crown"></i>
+                                <div class="avatar"><img src="https://ui-avatars.com/api/?name=Taj+Hotel&background=10b981&color=fff" alt="Avatar"></div>
+                                <h4>Taj Hotel <span class="badge-mini sustainability"><i class="fa-solid fa-star"></i> Mega Donor</span></h4>
+                                <p>24,550 pts</p>
+                                <div class="block">1</div>
+                            </div>
+                            <div class="podium-place third">
+                                <div class="avatar"><img src="https://ui-avatars.com/api/?name=NGO+Care&background=3b82f6&color=fff" alt="Avatar"></div>
+                                <h4>NGO Care</h4>
+                                <p>12,890 pts</p>
+                                <div class="block">3</div>
+                            </div>
+                        </div>
+
+                        <div class="leaderboard-list glass-panel mt-4">
+                            <div class="list-item">
+                                <div class="rank">4</div>
+                                <div class="details">
+                                    <h4>Daily Bakery</h4>
+                                </div>
+                                <div class="points">8,100 pts</div>
+                            </div>
+                            <div class="list-item">
+                                <div class="rank">5</div>
+                                <div class="details">
+                                    <h4>Community Fridge Hub</h4>
+                                </div>
+                                <div class="points">6,950 pts</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Live Toast Notifications -->
+    <div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;">
+        <!-- Toasts injected via JS -->
+    </div>
+
+    <!-- Scout Map Form Modal -->
+    <div id="scout-mark-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2000; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center; overflow-y: auto; padding: 20px;">
+        <div class="glass-panel form-container" style="max-width: 600px; width: 95%; position: relative; border-top: 4px solid var(--secondary); margin: auto;">
+            <div style="position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);" id="close-scout-modal"><i class="fa-solid fa-xmark"></i></div>
+            <h2 style="margin-bottom: 5px;"><i class="fa-solid fa-map-pin" style="color: var(--secondary);"></i> Report Needy Location</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">Provide detailed field intelligence for accurate response.</p>
+            
+            <!-- GPS Status -->
+            <div id="scout-gps-status" style="background: rgba(16,185,129,0.1); border: 1px solid var(--primary); padding: 10px; border-radius: 8px; margin-bottom: 15px; font-family: monospace; color: var(--primary); display: flex; align-items: center; gap: 10px; font-size: 0.85rem;">
+                <i class="fa-solid fa-satellite-dish fa-fade"></i> Acquiring Live GPS Coordinate...
+            </div>
+
+            <!-- Auto-detected Address -->
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label><i class="fa-solid fa-location-dot"></i> Detected Address</label>
+                <input type="text" id="scout-loc-address" placeholder="Auto-detecting from GPS..." readonly style="background: rgba(255,255,255,0.03); color: var(--text-muted); font-style: italic;">
+            </div>
+
+            <!-- Mini Map Preview -->
+            <div id="scout-mini-map" style="height: 180px; border-radius: 10px; background: #1e293b; margin-bottom: 15px; border: 1px solid var(--panel-border); position: relative; z-index: 1;">
+            </div>
+            
+            <form id="scout-location-form">
+                <!-- Row 1: Name -->
+                <div class="form-row" style="grid-template-columns: 1fr;">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-tag"></i> Location Title / Landmark</label>
+                        <input type="text" id="scout-loc-name" placeholder="e.g., Slum near Train Station" required>
+                    </div>
+                </div>
+
+                <!-- Row 2: Headcount + Urgency -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-users"></i> Estimated Headcount</label>
+                        <input type="number" id="scout-loc-people" min="1" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-triangle-exclamation"></i> Urgency Level</label>
+                        <select id="scout-loc-urgency" class="time-slide" style="padding: 14px; text-align: left;" required>
+                            <option value="High">🔴 High Urgency</option>
+                            <option value="Medium" selected>🟡 Medium Urgency</option>
+                            <option value="Low">🟢 Low Urgency</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3: Category + Food Type -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-people-group"></i> Category</label>
+                        <select id="scout-loc-category" class="time-slide" style="padding: 14px; text-align: left;" required>
+                            <option value="Children">👶 Children</option>
+                            <option value="Elderly">👴 Elderly</option>
+                            <option value="Mixed" selected>👨‍👩‍👧‍👦 Mixed</option>
+                            <option value="General">🧑 General</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-utensils"></i> Food Type Needed</label>
+                        <select id="scout-loc-foodtype" class="time-slide" style="padding: 14px; text-align: left;" required>
+                            <option value="Veg">🥬 Vegetarian</option>
+                            <option value="Non-veg">🍗 Non-Vegetarian</option>
+                            <option value="Any" selected>🍽️ Any Food</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4: Notes -->
+                <div class="form-row" style="grid-template-columns: 1fr;">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-note-sticky"></i> Contextual Notes (Optional)</label>
+                        <textarea id="scout-loc-notes" rows="2" placeholder="Women and children present, needs hygiene kits..." style="resize: vertical;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Row 5: Photo Upload -->
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label><i class="fa-solid fa-camera"></i> Site Photo (Optional)</label>
+                    <div class="scout-photo-upload" id="scout-photo-drop">
+                        <input type="file" id="scout-loc-photo" accept="image/*" style="display:none;">
+                        <div id="scout-photo-preview" style="text-align: center; cursor: pointer; padding: 20px;">
+                            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 8px;"></i>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">Click to upload or drag & drop photo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="hidden" id="scout-loc-lat">
+                <input type="hidden" id="scout-loc-lng">
+                
+                <button type="button" class="btn btn-primary w-100 mt-2" id="submit-scout-loc-btn" disabled style="padding: 14px; font-size: 1rem; justify-content: center;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload to Network
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Live Tracking Overlay (Swiggy/Zomato style) -->
+    <div id="live-tracking-overlay" style="display: none;">
+        <div class="tracking-map" id="tracking-map-bg" style="z-index: 1;">
+            <!-- Leaflet Router Map will be instantiated here -->
+        </div>
+        <div class="tracking-details glass-panel">
+            <h3 id="tracking-status">On the way to deliver!</h3>
+            <p class="eta">Arriving in <span id="eta-time">15 mins</span></p>
+            <div class="tracking-progress mt-4">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="track-progress-fill"></div>
+                </div>
+                <div class="progress-steps mt-2">
+                    <span class="step active text-center"><i
+                            class="fa-solid fa-box"></i><br><small>Packed</small></span>
+                    <span class="step active text-center"><i class="fa-solid fa-motorcycle"></i><br><small>On
+                            way</small></span>
+                    <span class="step text-center"><i
+                            class="fa-solid fa-hand-holding-heart"></i><br><small>Delivered</small></span>
+                </div>
+            </div>
+            <button class="btn btn-secondary w-100 mt-4" id="close-tracking-btn" style="justify-content: center;">Close
+                Tracking</button>
+        </div>
+    </div>
+
+    <script src="{% static 'core/js/script.js' %}"></script>
+</body>
+
+</html>
